@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Authorization — Haanaan Winds Publisher</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Authorization</h1>
+<p id="msg">Reading the response…</p>
+<p><code id="code" style="word-break:break-all;font-size:1.05rem"></code></p>
+<p><button id="copy" hidden>Copy code</button></p>
+<p style="color:#666;font-size:.9rem">This page only displays the response from TikTok. Nothing is sent anywhere.</p>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), err = q.get("error"), msg = document.getElementById("msg");
+  if (code) {
+    msg.textContent = "Paste this code into Maradel (it expires in a few minutes):";
+    document.getElementById("code").textContent = code;
+    const b = document.getElementById("copy"); b.hidden = false;
+    b.onclick = () => navigator.clipboard.writeText(code).then(() => b.textContent = "Copied");
+  } else if (err) {
+    msg.textContent = "TikTok returned an error: " + err + (q.get("error_description") ? " — " + q.get("error_description") : "");
+  } else {
+    msg.textContent = "No authorization code in this URL.";
+  }
+  history.replaceState(null, "", location.pathname);
+</script>
+<footer><a href="index.html">Home</a></footer>
+</body>
+</html>
